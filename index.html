@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Victor</title>
+   <style>
+        /* Reset de estilos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #343a40;
+            padding: 20px 0;
+            color: #fff;
+            text-align: left;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: left;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+        }
+
+        nav ul li:last-child {
+            margin-right: 0;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffc107;
+        }
+
+        main {
+            padding: 20px 0;
+        }
+
+        /* Alterações para dois produtos em cada linha */
+        .pizza-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .pizza {
+            width: calc(50% - 20px);
+            margin-bottom: 40px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pizza-details {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .pizza-image {
+            width: 100%;
+            height: auto;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #ffc107;
+            color: #343a40;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: block;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #ffca28;
+        }
+
+        footer {
+            background-color: #343a40;
+            padding: 20px 0;
+            color: #fff;
+            text-align: center;
+        }
+
+        .pizza-descricao-image {
+            width: 50%;
+            height: auto;
+        }
+
+        .secao {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Pizza Victor</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="mostrarSecao('home')">Home</a></li>
+                    <li><a href="#" onclick="mostrarSecao('sobre')">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div id="home" class="secao">
+                <div class="pizza-row">
+                    <section class="pizza">
+                        <img src="img/pizza-pepperoni.jpg" alt="Pizza de Pepperoni" class="pizza-image">
+                        <div class="pizza-details">
+                            <h2>Pizza de Pepperoni</h2>
+                            <a href="#" onclick="mostrarSecao('descricao_pepperoni')" class="description-link">Descrição</a>
+                            <p class="price">R$ 25,00</p>
+                            <button onclick="comprarPizza('Pepperoni', 25)">Comprar</button>
+                        </div>
+                    </section>
+                    <section class="pizza">
+                        <img src="img/pizza-margherita.jpg" alt="Pizza de Margherita" class="pizza-image">
+                        <div class="pizza-details">
+                            <h2>Pizza de Margherita</h2>
+                            <a href="#" onclick="mostrarSecao('descricao_margherita')" class="description-link">Descrição</a>
+                            <p class="price">R$ 20,00</p>
+                            <button onclick="comprarPizza('Margherita', 20)">Comprar</button>
+                        </div>
+                    </section>
+                </div>
+                <div class="pizza-row">
+                    <section class="pizza">
+                        <img src="img/pizza-frango-catupiry.jpg" alt="Pizza de Frango com Catupiry" class="pizza-image">
+                        <div class="pizza-details">
+                            <h2>Pizza de Frango com Catupiry</h2>
+                            <a href="#" onclick="mostrarSecao('descricao_frango_catupiry')" class="description-link">Descrição</a>
+                            <p class="price">R$ 28,00</p>
+                            <button onclick="comprarPizza('Frango com Catupiry', 28)">Comprar</button>
+                        </div>
+                    </section>
+                    <section class="pizza">
+                        <img src="img/pizza-vegetariana.jpg" alt="Pizza Vegetariana" class="pizza-image">
+                        <div class="pizza-details">
+                            <h2>Pizza Vegetariana</h2>
+                            <a href="#" onclick="mostrarSecao('descricao_vegetariana')" class="description-link">Descrição</a>
+                            <p class="price">R$ 23,00</p>
+                            <button onclick="comprarPizza('Vegetariana', 23)">Comprar</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div id="sobre" class="secao" style="display: none;">
+                <h2>Sobre</h2>
+                <p>Bem-vindo à Pizzaria Victor, o seu destino para saborear pizzas artesanais deliciosas e autênticas. Fundada com paixão e dedicação à culinária italiana, a Pizzaria Victor oferece uma variedade de pizzas cuidadosamente preparadas, utilizando ingredientes frescos e de alta qualidade. Com uma atmosfera acolhedora e um serviço excepcional, estamos comprometidos em proporcionar uma experiência gastronômica memorável a cada cliente. Venha nos visitar e descubra o sabor autêntico da Itália em cada fatia.</p>
+                <button onclick="mostrarSecao('home')">Voltar</button>
+            </div>
+            <div id="descricao_pepperoni" class="secao" style="display: none;">
+                <h2>Descrição da Pizza de Pepperoni</h2>
+                <img src="img/pizza-pepperoni-descricao.jpg" alt="Pizza de Pepperoni" class="pizza-descricao-image">
+                <p>A Pizza de Pepperoni é uma deliciosa combinação de queijo, molho de tomate e fatias suculentas de pepperoni. Perfeito para qualquer ocasião!</p>
+                <button onclick="mostrarSecao('home')">Voltar</button>
+            </div>
+            <div id="descricao_vegetariana" class="secao" style="display: none;">
+                <h2>Descrição da Pizza Vegetariana</h2>
+                <img src="img/pizza-vegetariana-descricao.jpg" alt="Pizza Vegetariana" class="pizza-descricao-image">
+                <p>A Pizza Vegetariana é uma opção deliciosa e saudável, repleta de uma variedade de vegetais frescos e saborosos. Com ingredientes como pimentão, cebola, cogumelos, tomate e azeitonas, esta pizza oferece uma explosão de sabores naturais e texturas crocantes. Perfeita para os amantes de vegetais e para aqueles que buscam uma refeição equilibrada e nutritiva.</p>
+                <button onclick="mostrarSecao('home')">Voltar</button>
+            </div>
+            <div id="descricao_margherita" class="secao" style="display: none;">
+                <h2>Descrição da Pizza de Margherita</h2>
+                <img src="img/pizza-margherita-descricao.jpg" alt="Pizza de Margherita" class="pizza-descricao-image">
+                <p>A Pizza de Margherita é uma clássica combinação de queijo mussarela derretido, molho de tomate fresco e folhas de manjericão, criando um sabor autêntico e refrescante. Uma escolha perfeita para quem aprecia sabores tradicionais e ingredientes frescos.</p>
+                <button onclick="mostrarSecao('home')">Voltar</button>
+            </div>
+            <div id="descricao_frango_catupiry" class="secao" style="display: none;">
+                <h2>Descrição da Pizza de Frango com Catupiry</h2>
+                <img src="img/pizza-frango-catupiry-descricao.jpg" alt="Pizza de Frango com Catupiry" class="pizza-descricao-image">
+                <p>A Pizza de Frango com Catupiry é uma irresistível mistura de suculentos pedaços de frango, catupiry cremoso e uma generosa cobertura de queijo derretido. Combinando a cremosidade do catupiry com o sabor único do frango, esta pizza oferece uma experiência gastronômica deliciosa e reconfortante. Perfeita para quem busca um sabor diferenciado e uma opção que agrada a todos os gostos.</p>
+                <button onclick="mostrarSecao('home')">Voltar</button>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Pizza Victor. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+	<script>
+        function mostrarSecao(secao) {
+            const secoes = document.querySelectorAll('.secao');
+            secoes.forEach(s => s.style.display = 'none');
+            document.getElementById(secao).style.display = 'block';
+        }
+
+        function comprarPizza(nome, preco) {
+            alert("Compra efetuada com sucesso! Sua pizza " + nome + " chegará em 40 minutos.");
+        }
+
+        // Mostrar a seção home ao carregar a página
+        document.addEventListener("DOMContentLoaded", function() {
+            mostrarSecao('home');
+        });
+    </script>
+</body>
+</html>
